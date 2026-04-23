@@ -150,27 +150,49 @@ We'll create a new Freestyle project. It will pull the code from Git, build the 
 Now, let's run our job. Jenkins will clone your Git repository, build the Docker image, and then use the "Docker build and publish" action to log in and push the image to Docker Hub. To complete Step 5, follow the instructions below : 
 - From your Docker-Image-Builder dashboard page, click "Build Now" in the left navigation.
 - A new build will start. Click on the build number (e.g., #1) that just appeared.
+<img width="1444" height="589" alt="18" src="https://github.com/user-attachments/assets/7a9d2b4c-1e2b-4fec-a80d-8f6b1d2e86ab" />
+
+
 - In the left navigation for that specific build, click "Console Output."
+<img width="1449" height="760" alt="19" src="https://github.com/user-attachments/assets/ae64e77e-ca97-4e2b-a868-acd252ce222a" />
+
 - You should see Jenkins cloning your Git repository, building the Docker image, and then messages about pushing the image to Docker Hub.
 - Look for Finished: SUCCESS.
+
+<img width="1439" height="761" alt="20" src="https://github.com/user-attachments/assets/285a0561-cf92-4db4-8cc9-e11a3a4f1019" />
+
+<img width="1446" height="471" alt="21" src="https://github.com/user-attachments/assets/814de233-2374-40d4-851a-fa721fd3ef89" />
+
 - Verify the image in Docker Hub:
 - Open your web browser and go to hub.docker.com.
 - Log in to your Docker Hub account.
 - Navigate to your repositories. You should see YOUR_DOCKERHUB_USERNAME/jenkins-python-app listed.
 - Click on it, and you should see the latest tag and a tag matching your Jenkins build number (e.g., 1).
 
+<img width="1438" height="744" alt="22" src="https://github.com/user-attachments/assets/6735bfb7-7fc8-4b4d-abaf-fcc7f6e24e38" />
+
 Congratulations! You've successfully automated the Docker image build and push process using Jenkins. This is a core component of any modern CI pipeline.
 
-### Step 5 : Clean Up (Optional but Recommended)
-To clean up, you can delete the Jenkins job. You should also delete the Docker images from your Docker Hub repository to keep it clean. To complete Step 5, follow the instructions below : 
+### Step 6 : Clean Up (Optional but Recommended)
+To clean up, you can delete the Jenkins job. You should also delete the Docker images from your Docker Hub repository to keep it clean. To complete Step 6, follow the instructions below : 
 - Open your web browser to the Jenkins Dashboard.
 - Click on Docker-Image-Builder.
 - In the left navigation, click "Delete Project." Confirm the deletion.
+
+<img width="1442" height="582" alt="23" src="https://github.com/user-attachments/assets/cccd4588-d418-483a-a609-f1ea79a9839e" />
+
+<img width="1447" height="408" alt="24" src="https://github.com/user-attachments/assets/dbb26c9d-0b83-4a57-806d-f49b61ca3e2b" />
+
 - Delete Docker images from Docker Hub:
 - Go to hub.docker.com, log in, and navigate to your YOUR_DOCKERHUB_USERNAME/jenkins-python-apprepository.
 - Go to the "Tags" tab.
 - Select the latest tag and the tag matching your build number, then click "Delete."
+
+<img width="1447" height="612" alt="26" src="https://github.com/user-attachments/assets/1297980f-0b28-4e5b-83a2-232dad0065e7" />
+
 - Stop and remove Jenkins Docker container and volume (if completely finished): docker stop jenkins-server docker && rm jenkins-server && docker volume rm jenkins_home # DANGER: Deletes all Jenkins data!
+
+<img width="687" height="118" alt="27" src="https://github.com/user-attachments/assets/3345d4c1-41e6-4484-b39c-fb00031f449f" />
 
 
 ### Summary

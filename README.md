@@ -64,7 +64,7 @@ New part : v /var/run/docker.sock:/var/run/docker.sock.
 
 ### Step 2: Create Jenkins Credentials for Docker Hub
 To push Docker images to Docker Hub, Jenkins needs your Docker Hub username and password (or Personal Access Token). We'll store these securely in Jenkins's Credentials Manager. To complete Step 2, follow the instructions below : 
-Open your web browser and go to your Jenkins Dashboard and run http://localhost:8080 or http://<ec2-public-ip>:8080.
+- Open your web browser and go to your Jenkins Dashboard and run http://localhost:8080 or http://<ec2-public-ip>:8080.
 
 - In the left navigation, click "Manage Jenkins."
 - Click "Credentials."
@@ -80,71 +80,74 @@ Open your web browser and go to your Jenkins Dashboard and run http://localhost:
 <img width="1351" height="259" alt="11" src="https://github.com/user-attachments/assets/8dffac65-5cca-40a2-bbd5-ecd0b267845f" />
 
 - Fill in the details:
-**Kind**: "Username with password"
-**Scope**: "Global" (for now, for simplicity)
-**Username**: Your Docker Hub username.
-**Password**: Your Docker Hub password (or Personal Access Token).
-**ID**: dockerhub-credentials (This is the ID you'll reference in your Jenkins job).
-**Description**: Docker Hub credentials for image push
+- **Kind**: "Username with password"
+- **Scope**: "Global" (for now, for simplicity)
+- **Username**: Your Docker Hub username.
+- **Password**: Your Docker Hub password (or Personal Access Token).
+- **ID**: dockerhub-credentials (This is the ID you'll reference in your Jenkins job).
+- **Description**: Docker Hub credentials for image push
 <img width="1418" height="796" alt="12" src="https://github.com/user-attachments/assets/b90cb13b-9d85-47c0-8178-a60fd49a3f30" />
 
 - Click "Create."
 <img width="1406" height="307" alt="13" src="https://github.com/user-attachments/assets/b2b4ed66-c78c-4568-ad00-a450763c89f6" />
 
-### Step 3: Create a New Jenkins Job for Docker Build and Push
-We'll create a new Freestyle project. It will pull the code from Git, build the Docker image, log into Docker Hub using the credentials we just created, and then push the image. To complete Step 3, follow the instructions below : 
-- From the Jenkins Dashboard, click "New Item."
-<img width="1432" height="377" alt="14" src="https://github.com/user-attachments/assets/7e49dc87-5e29-4384-94fd-843e36551655" />
+### Step 3: Install required Plugins
+To complete Step 3, follow the instructions below : 
+- Navigate to "Manage Jenkins" —> "Plugins"
+<img width="1408" height="722" alt="21" src="https://github.com/user-attachments/assets/81bdfe31-5dc0-402d-888f-c0c9baa0a3c3" />
 
+- Go to the Available plugins tab.
+<img width="1430" height="339" alt="22" src="https://github.com/user-attachments/assets/d4dc11b8-6312-4dd1-a1bb-58d0f39b9806" />
+
+- In the Filter (search bar), type and select the following two plugins or make sure they are already installed :
+- **CloudBees Docker Build and Publish plugin**
+- **Credentials Binding Plugin**
+<img width="1445" height="560" alt="2" src="https://github.com/user-attachments/assets/040c9db9-1153-448c-90d6-7053cd369878" />
+<img width="1451" height="652" alt="3" src="https://github.com/user-attachments/assets/c345ac47-0bbc-468a-8d82-3143fe204c66" />
+
+- Click the "Install without restart" button.
+
+### Step 4: Create a New Jenkins Job for Docker Build and Push
+We'll create a new Freestyle project. It will pull the code from Git, build the Docker image, log into Docker Hub using the credentials we just created, and then push the image. To complete Step 4, follow the instructions below : 
+- From the Jenkins Dashboard, click "New Item."
 - In the "Enter an item name" field, type Docker-Image-Builder.
 - Select "Freestyle project" and click "OK."
+<img width="1432" height="377" alt="14" src="https://github.com/user-attachments/assets/7e49dc87-5e29-4384-94fd-843e36551655" />
 <img width="1206" height="814" alt="15" src="https://github.com/user-attachments/assets/4a8c876e-e6a2-4057-8687-0cb585db470b" />
 
-- You will be taken to the project configuration page.
-- General section: In the "Description" field, type: Builds and pushes a Docker image to Docker Hub.
+- You will be taken to the project configuration page. Fill up the fields :
+- **General section**: In the "Description" field, type: Builds and pushes a Docker image to Docker Hub.
 - Source Code Management section:
-Select "Git."z
-Repository URL: https://github.com/YOUR_GITHUB_USERNAME/jenkins-python-app.git (replace with your repo).
-Branches to build: /main (or /master).
+- Select "Git"
+- Repository URL: https://github.com/YOUR
+- GITHUB : USERNAME/jenkins-python-app.git (replace with your repo).
+- Branches to build: /your-git-branch.
 <img width="1424" height="807" alt="16" src="https://github.com/user-attachments/assets/23a9604f-a3f8-472b-9627-afce6310a2cb" />
 
-- Build Steps section:
-- Click "Add build step."
-- Select "Execute shell."
-<img width="1430" height="722" alt="17" src="https://github.com/user-attachments/assets/4a7b05ec-5866-4e45-95e6-0d6778900ddd" />
-<img width="983" height="365" alt="18" src="https://github.com/user-attachments/assets/1617b4e7-ddb3-4654-b064-87c3be75ec75" />
-<img width="1012" height="369" alt="19" src="https://github.com/user-attachments/assets/b02b9e39-7371-474d-b0d2-82b0e20eec89" />
+- **Environment section**:
+- Specify Username Variable : DOCKERHUB USERNAME.
+- Specify Password Variable : DOCKERHUB PASSWORD.
+- Specify Dockerhub credentials : (we have previously added to Jenkins).v
+<img width="809" height="445" alt="Screenshot 2026-04-23 at 1 38 01 PM" src="https://github.com/user-attachments/assets/e09c7ad7-33a3-49cb-9d7e-f0437c5f305b" />
 
-- Add a new "Execute shell" build step (only for building):
-- In the "Command" text area, paste:
-- Add a Post-build Action for Docker Push:
-- Scroll down to the "Post-build Actions" section.
-- Click "Add post-build action."
-- Select "Docker build and publish."
-- Repository Name: YOUR_DOCKERHUB_USERNAME/jenkins-python-app (replace).
-- Tag Docker image: Check this box.
-- Tag: latest
-- Additional Tags: ${BUILD_NUMBER}
-- Docker Registry URL: https://index.docker.io/v1/ (default for Docker Hub).
-- Docker Registry Credentials: Select dockerhub-credentials from the dropdown.
-- Push to Docker Hub: Check this box.
+- **Build Steps section**:
+- Click "Add build step.
+- Select "Execute shell.
+- Add the content below.
+**Note** : This content will : build the docker image from the Dockerfile, tag it, login in the dockerhub account and push the image to a private repository.
+<img width="820" height="465" alt="Screenshot 2026-04-23 at 1 40 16 PM" src="https://github.com/user-attachments/assets/65951e1c-8546-4f31-b871-985ecb706e69" />
+
 - Click "Save."
-<img width="568" height="551" alt="20" src="https://github.com/user-attachments/assets/0382b376-25c9-477d-80b0-0cfaa8cdc0f1" />
+- Before running the Job, make sure Docker is installed inside the Jenkins Container.
+<img width="823" height="271" alt="Screenshot 2026-04-23 at 1 40 53 PM" src="https://github.com/user-attachments/assets/64fceb85-4804-4a45-bf95-8b16922f2cd3" />
 
-- Add missing plugins : CloudBees Docker Build and Publish
-- Go to Jenkins Dashboard → Manage Jenkins
-- Click “Manage Plugins”
-- Go to the “Available” tab
-- Search for: docker build and publish or cloudbees docker
-- Install it + restart Jenkins
-- After that, you will see: → Post-build Actions → Docker build and publish
+<img width="1418" height="859" alt="11" src="https://github.com/user-attachments/assets/91f52457-d05e-4af8-8655-51ed13c54356" />
+<img width="1426" height="871" alt="12" src="https://github.com/user-attachments/assets/92273e76-797f-49e6-92a0-34c415620450" />
+<img width="1116" height="870" alt="13" src="https://github.com/user-attachments/assets/23eca20f-165e-4e29-82ee-b2aa7d9d2ae4" />
 
-<img width="1408" height="722" alt="21" src="https://github.com/user-attachments/assets/81bdfe31-5dc0-402d-888f-c0c9baa0a3c3" />
-<img width="1430" height="339" alt="22" src="https://github.com/user-attachments/assets/d4dc11b8-6312-4dd1-a1bb-58d0f39b9806" />
-<img width="765" height="634" alt="23" src="https://github.com/user-attachments/assets/a4023163-63a7-4ce7-8b27-71a7cbca6c86" />
 
-### Step 4: Run the Job and Verify Image in Docker Hub
-Now, let's run our job. Jenkins will clone your Git repository, build the Docker image, and then use the "Docker build and publish" action to log in and push the image to Docker Hub. To complete Step 4, follow the instructions below : 
+### Step 5: Run the Job and Verify Image in Docker Hub
+Now, let's run our job. Jenkins will clone your Git repository, build the Docker image, and then use the "Docker build and publish" action to log in and push the image to Docker Hub. To complete Step 5, follow the instructions below : 
 - From your Docker-Image-Builder dashboard page, click "Build Now" in the left navigation.
 - A new build will start. Click on the build number (e.g., #1) that just appeared.
 - In the left navigation for that specific build, click "Console Output."

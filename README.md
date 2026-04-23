@@ -48,7 +48,8 @@ We need a simple Docker application. In this step, we will create the applicatio
 
 
 
-- Stop and remove your existing Jenkins container : Open your command line or terminal and run the commands line : docker stop jenkins-server docker && docker rm jenkins-server
+- Stop and remove your existing Jenkins container : Open your command line or terminal and run the commands line : docker stop jenkins-server docker && docker rm jenkins-server.
+  
 **Note** : Your jenkins_home volume still exists, so your Jenkins configuration and plugins are safe.
 <img width="610" height="59" alt="0" src="https://github.com/user-attachments/assets/2d9d2b3d-86b5-4493-8941-8557fa2701a9" />
 
@@ -105,15 +106,14 @@ We'll create a new Freestyle project. It will pull the code from Git, build the 
 Select "Git."z
 Repository URL: https://github.com/YOUR_GITHUB_USERNAME/jenkins-python-app.git (replace with your repo).
 Branches to build: /main (or /master).
+<img width="1424" height="807" alt="16" src="https://github.com/user-attachments/assets/23a9604f-a3f8-472b-9627-afce6310a2cb" />
 
 - Build Steps section:
 - Click "Add build step."
 - Select "Execute shell."
-<img width="1424" height="807" alt="16" src="https://github.com/user-attachments/assets/23a9604f-a3f8-472b-9627-afce6310a2cb" />
-
 <img width="1430" height="722" alt="17" src="https://github.com/user-attachments/assets/4a7b05ec-5866-4e45-95e6-0d6778900ddd" />
-
-
+<img width="983" height="365" alt="18" src="https://github.com/user-attachments/assets/1617b4e7-ddb3-4654-b064-87c3be75ec75" />
+<img width="1012" height="369" alt="19" src="https://github.com/user-attachments/assets/b02b9e39-7371-474d-b0d2-82b0e20eec89" />
 
 - Add a new "Execute shell" build step (only for building):
 - In the "Command" text area, paste:
@@ -128,43 +128,20 @@ Branches to build: /main (or /master).
 - Docker Registry URL: https://index.docker.io/v1/ (default for Docker Hub).
 - Docker Registry Credentials: Select dockerhub-credentials from the dropdown.
 - Push to Docker Hub: Check this box.
-<img width="983" height="365" alt="18" src="https://github.com/user-attachments/assets/1617b4e7-ddb3-4654-b064-87c3be75ec75" />
-<img width="1012" height="369" alt="19" src="https://github.com/user-attachments/assets/b02b9e39-7371-474d-b0d2-82b0e20eec89" />
+- Click "Save."
 <img width="568" height="551" alt="20" src="https://github.com/user-attachments/assets/0382b376-25c9-477d-80b0-0cfaa8cdc0f1" />
 
-- Click "Save."
-
-
-Troubleshooting steps : 
-✅ Why It's Missing
-The “Docker build and publish” post-build action comes from an older Jenkins plugin called:
-🟦 CloudBees Docker Build and Publish Plugin
-This plugin is not installed by default and in some Jenkins versions it may even be deprecated or hidden.
-That's why you don’t see it.
-
-✅ How to fix it (install the plugin)
-1. Go to Jenkins Dashboard → Manage Jenkins
-2. Click “Manage Plugins”
-3. Go to the “Available” tab
-4. Search for:
-docker build and publish
-
-or
-cloudbees docker
-
-The plugin you need:
-✔ CloudBees Docker Build and Publish
-5. Install it + restart Jenkins
-After that, you will see:
-➡ Post-build Actions → Docker build and publish
+- Add missing plugins : CloudBees Docker Build and Publish
+- Go to Jenkins Dashboard → Manage Jenkins
+- Click “Manage Plugins”
+- Go to the “Available” tab
+- Search for: docker build and publish or cloudbees docker
+- Install it + restart Jenkins
+- After that, you will see: → Post-build Actions → Docker build and publish
 
 <img width="1408" height="722" alt="21" src="https://github.com/user-attachments/assets/81bdfe31-5dc0-402d-888f-c0c9baa0a3c3" />
 <img width="1430" height="339" alt="22" src="https://github.com/user-attachments/assets/d4dc11b8-6312-4dd1-a1bb-58d0f39b9806" />
 <img width="765" height="634" alt="23" src="https://github.com/user-attachments/assets/a4023163-63a7-4ce7-8b27-71a7cbca6c86" />
-
-
-
-
 
 ### Step 4: Run the Job and Verify Image in Docker Hub
 Now, let's run our job. Jenkins will clone your Git repository, build the Docker image, and then use the "Docker build and publish" action to log in and push the image to Docker Hub. To complete Step 4, follow the instructions below : 
